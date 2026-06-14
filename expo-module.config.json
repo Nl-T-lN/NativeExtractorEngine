@@ -1,0 +1,8 @@
+{
+  "name": "KaineticExtractor",
+  "platforms": ["android"],
+  "android": {
+    "package": "expo.modules.kaineticextractor",
+    "modules": ["expo.modules.kaineticextractor.KaineticExtractorModule"]
+  }
+}

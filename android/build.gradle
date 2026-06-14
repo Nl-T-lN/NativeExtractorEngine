@@ -1,0 +1,48 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+android {
+  namespace "expo.modules.kaineticextractor"
+  compileSdk 35
+  defaultConfig {
+    minSdk 24
+    targetSdk 35
+    versionCode 1
+    versionName "1.0.0"
+  }
+}
+
+repositories {
+  mavenCentral()
+  maven { url 'https://jitpack.io' }
+}
+
+configurations.all {
+    resolutionStrategy {
+        // FORCE the TeamNewPipe fork of nanojson to fix the streamAsJsonObjects() crash
+        force "com.github.TeamNewPipe:nanojson:1d9e1aea9049fc9f85e68b43ba39fe7be1c1f751"
+    }
+}
+
+dependencies {
+  implementation "org.jetbrains.kotlin:kotlin-stdlib"
+  implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core"
+  implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android"
+  
+  implementation project(':expo-modules-core')
+
+  // NewPipe Extractor v0.26.3
+  implementation("com.github.TeamNewPipe:NewPipeExtractor:v0.26.3") {
+      exclude group: "com.grack", module: "nanojson"
+  }
+  
+  // Dependencies required by NewPipe
+  implementation "com.squareup.okhttp3:okhttp:4.12.0"
+  implementation "org.mozilla:rhino:1.7.14"
+  implementation "org.jsoup:jsoup:1.17.2"
+  implementation "org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3"
+  implementation "com.squareup.okio:okio:3.9.0"
+  implementation "androidx.collection:collection-ktx:1.4.0"
+}
